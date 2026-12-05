@@ -1,0 +1,63 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\setmainfont{DejaVu Serif}
+\setsansfont{DejaVu Sans}
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb,xcolor}
+\definecolor{atlas}{HTML}{204ED5}
+\usepackage[colorlinks=true,urlcolor=atlas]{hyperref}
+\hypersetup{pdftitle={Guion de exposición G16 | Atlas GA}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\newcommand{\paso}[2]{\par\medskip{\color{atlas}\sffamily\bfseries #1}\par{\small\sffamily #2}\par}
+\begin{document}
+{\color{atlas}\sffamily\bfseries ATLAS GA · LIMA}\par
+{\LARGE\sffamily\bfseries Guion para exponer la G16}\par
+{\large De las casillas doradas al 21,76\,\%}\par\medskip
+
+{\sffamily\bfseries Recorrido} · Empieza en el título de la izquierda. Pasa directamente a las casillas doradas y las rutas de la derecha. Abre los cuatro desplegables en orden y termina en el recuadro del porcentaje.
+
+\paso{1. Presenta la pregunta y la referencia}{Izquierda. Señala el título y la referencia a Goldberg y Lingle.}
+«Aquí queremos justificar por qué tiene sentido representar cada itinerario como una lista ordenada de destinos. Con el inicio fijo y cada destino una sola vez, cada lista válida describe un recorrido. Goldberg y Lingle estudiaron qué partes de una lista como esta podían sobrevivir al cruce PMX. Nuestro cruce, Copy Order Crossover o COX, modifica la lista de otra manera. Por eso tomamos su idea de estudiar la supervivencia y hacemos la cuenta con las reglas de nuestro cruce».
+
+\paso{2. Muestra qué quieres conservar}{Arriba a la derecha. Señala 7, 8 y 9 encima de las casillas y luego 4, 7 y 2 dentro.}
+«Miren las tres casillas doradas. Los números de arriba son posiciones y los de dentro son destinos. En la séptima visita va el destino 4, en la octava va el 7 y en la novena va el 2. Llamamos \(H\) a ese patrón. Los asteriscos dejan libre el resto de la ruta, siempre que respetemos el inicio fijo y visitemos cada destino una sola vez».
+
+\paso{3. Sigue el bloque del padre al hijo}{Derecha. Señala las filas Padre \(p\), Pareja \(q\) e Hijo \(h\), en ese orden.}
+«Ahora sigamos el bloque dorado desde el padre hasta el hijo. En este ejemplo los cortes son \(a=6\) y \(b=9\). El centro comienza después de la posición 6 y termina en la 9. COX copia ese centro tal cual. Usa el orden de la pareja para reordenar por separado los destinos de cada extremo. Por eso en el hijo seguimos viendo 4, 7 y 2 en las mismas casillas, y la ruta sigue teniendo cada destino una sola vez».
+
+\newpage
+{\color{atlas}\sffamily\bfseries G16 · DE LA COPIA DEL CENTRO A LA COTA}\par
+{\LARGE\sffamily\bfseries Abre los cuatro desplegables}\par
+
+\paso{1. Definir el esquema y el evento de supervivencia}{Abre el primer desplegable y señala \(S=\{h\in H\}\).}
+«Seguimos los destinos 4, 7 y 2 en las posiciones 7, 8 y 9. Si el hijo los mantiene ahí, el esquema sobrevive. Eso es lo que llamamos \(S\)».
+
+\paso{2. Demostrar la condición suficiente}{Abre el segundo y señala \(W=\{a<u,\ b\ge v\}\).}
+«El corte izquierdo va antes de la posición 7 y el derecho llega al menos hasta la 9. Si los cortes cubren así las tres casillas doradas, COX las copia intactas al hijo».
+
+\paso{3. Aplicar probabilidad total}{Abre el tercero y señala \(P(S)\ge P(W)\).}
+«Esos cortes garantizan que el esquema sobreviva. También podría sobrevivir con otros cortes. Por eso la probabilidad total de conservarlo es al menos la probabilidad de que el centro cubra las tres casillas».
+
+\paso{4. Contar con el sorteo real de los cortes}{Abre el cuarto y señala la suma.}
+«En Lima hay veinte destinos y queremos cubrir las posiciones 7 a 9. Primero sorteamos \(a\), y las opciones para \(b\) dependen de dónde cayó \(a\). Sumamos la probabilidad de todos los pares que cubren las tres casillas. Eso da aproximadamente 21,76\,\%».
+
+\paso{Cierre. Qué demuestra el 21,76\,\%}{Señala el recuadro \(\ge 21{,}76\)\,\% de la derecha.}
+«Para este padre, el hijo que copia su centro conserva el bloque 4, 7, 2 con una probabilidad de al menos 21,76\,\% antes de mutar. Esto justifica la representación en dos sentidos. Podemos reordenar destinos y seguir teniendo una ruta válida. Además, el cruce puede heredar tramos concretos del itinerario, como \(4\to7\) y \(7\to2\). Para saber si la ruta completa es mejor, todavía tenemos que evaluar su fitness, porque los otros tramos pueden cambiar».
+
+\newpage
+{\large\sffamily\bfseries Apoyo para responder al profesor}\par
+
+\textbf{¿De dónde sale exactamente el número?} \(a\) se sortea entre 2 y 18, así que cada valor tiene probabilidad \(1/17\). Para cubrir el bloque, sirven \(a=2,3,4,5,6\). Para cualquiera de esos cinco valores, sirven once valores de \(b\), del 9 al 19. El número total de opciones de \(b\) va de 17 a 13 según el valor de \(a\). De ahí sale
+\[
+q_H=P(W)=\frac{11}{17}\left(
+\frac{1}{17}+\frac{1}{16}+\frac{1}{15}+\frac{1}{14}+\frac{1}{13}
+\right)\approx 0{,}2176.
+\]
+
+\textbf{¿Qué mide la cota de supervivencia?} Es un mínimo para la probabilidad de que el hijo conserve esas posiciones antes de mutar, dado el padre del ejemplo y una pareja válida. La calidad del itinerario completo se mide con el fitness. La diapositiva 15 explica por qué el reemplazo elitista conserva la mejor puntuación alcanzada.
+
+\textbf{¿Qué viene de Goldberg y Lingle?} De ellos tomamos la idea de clasificar los cortes según dónde caen respecto del patrón. Para COX demostramos que el centro copiado deja esas casillas intactas y calculamos la cota con el sorteo de nuestro código. \href{https://gpbib.cs.ucl.ac.uk/icga/icga1985-ocr.pdf\#page=163}{Goldberg y Lingle (1985), pp. 156--157.}
+
+\end{document}
